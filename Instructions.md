@@ -4,18 +4,17 @@ Make sure python3 (3.6 or higher) is installed.
 If not, try `yum install python3`
 
 
-Clone the package
+Python venv
 
 ```
-cd /opt/
-git clone https://github.com/PanDAWMS/HGCS.git
+python3 -m venv /opt/HGCS
+/opt/HGCS/bin/pip install --upgrade pip setuptools
 ```
 
-Python venv and condor
+Install with pip
 
 ```
-python3 -m venv /opt/hgcs_python
-/opt/hgcs_python/bin/pip install --upgrade pip htcondor
+/opt/HGCS/bin/pip install --upgrade git+https://github.com/PanDAWMS/HGCS.git
 ```
 
 
@@ -24,7 +23,7 @@ python3 -m venv /opt/hgcs_python
 ### Configuration file
 
 ```
-cp /opt/HGCS/temp/hgcs.cfg.template /opt/hgcs.cfg
+cp /opt/HGCS/etc/hgcs/hgcs.cfg.template /opt/hgcs.cfg
 vim /opt/hgcs.cfg
 ```
 Modify it if necessary.
@@ -32,7 +31,7 @@ Modify it if necessary.
 ### Service file
 
 ```
-cp /opt/HGCS/temp/hgcs.service.template /etc/systemd/system/hgcs.service
+cp /opt/HGCS/etc/systemd/system/hgcs.service.template /etc/systemd/system/hgcs.service
 vim /etc/systemd/system/hgcs.service
 ```
 Modify it to be consistent with the path of venv directory, configuration file, log file.
@@ -41,6 +40,7 @@ Modify it to be consistent with the path of venv directory, configuration file, 
 ### Log rotatation (optional)
 
 ```
+cp /opt/HGCS/etc/logrotate.d/logrotate-hgcs /etc/logrotate.d/hgcs
 vim /etc/logrotate.d/hgcs
 ```
 Fill the policy required. Path of log file need to be consistent with that in hgcs.cfg
@@ -64,6 +64,8 @@ nocompress
 
 ```
 
+### Note
+On atlas production condor schedd nodes, all the configurations above are managed by puppet
 
 
 # Run service
